@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+    <title>K-Drama List - MyAsianTV</title>
+    <meta name="description" content="Browse the full list of Asian dramas, K-Dramas, C-Dramas, J-Dramas and Movies with English subtitles at MyAsianTV." />
+    <link rel="canonical" href="content_display.html" />
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="content.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+<div id="page" class="min-h-screen flex flex-col">
+
+    <!-- ======================== -->
+    <!-- HEADER (same as index)   -->
+    <!-- ======================== -->
+    <header class="header-container">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="logo-container">
+                    <a href="index.html" class="logo-link">
+                        <img src="https://myasiantv.com.ua/wp-content/uploads/2025/12/myasinatv-logo.png" alt="MYASIANTV" class="logo-img">
+                    </a>
+                </div>
+                <div class="search-container">
+                    <form role="search" method="get" class="search-form" action="content_display.html">
+                        <div class="search-input-wrapper">
+                            <input type="search" class="search-input" placeholder="Search for dramas, movies..." value="" name="s">
+                            <button type="submit" class="search-button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button class="dark-mode-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="login.html" class="header-login-btn">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== -->
+    <!-- NAVIGATION (same)        -->
+    <!-- ======================== -->
+    <nav class="nav-container">
+        <div class="container mx-auto px-4">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="content_display.html?type=kdrama" class="nav-link active">
+                        <i class="fas fa-film"></i> K-Drama
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="content_display.html?type=cdrama" class="nav-link">
+                        <i class="fas fa-video"></i> C-Drama
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="content_display.html?type=jdrama" class="nav-link">
+                        <i class="fas fa-play-circle"></i> J-Drama
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="content_display.html?type=movies" class="nav-link">
+                        <i class="fas fa-ticket-alt"></i> Movies
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="content_display.html?type=variety" class="nav-link">
+                        <i class="fas fa-star"></i> Variety Shows
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ======================== -->
+    <!-- BREADCRUMBS              -->
+    <!-- ======================== -->
+    <div class="breadcrumbs-container">
+        <div class="container mx-auto px-4">
+            <nav class="breadcrumbs">
+                <a href="index.html" class="breadcrumb-item">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current" id="breadcrumb-label">K-Drama List</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- MAIN CONTENT             -->
+    <!-- ======================== -->
+    <main class="main-content flex-grow">
+        <div class="container mx-auto px-4 py-6">
+
+            <!-- Page Header Bar -->
+            <div class="content-page-header">
+                <div class="content-page-title-wrap">
+                    <h1 class="content-page-title" id="page-main-title">
+                        <i class="fas fa-film"></i> K-Drama List
+                    </h1>
+                    <span class="content-result-count">Showing <strong>30</strong> of <strong>1,240</strong> results</span>
+                </div>
+
+                <!-- Sort Bar -->
+                <div class="content-sort-bar">
+                    <label class="sort-label"><i class="fas fa-sort"></i> Sort by:</label>
+                    <div class="sort-select-box">
+                        <select class="sort-select" name="sort">
+                            <option value="latest">Latest</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="rating">Top Rated</option>
+                            <option value="az">A - Z</option>
+                            <option value="za">Z - A</option>
+                            <option value="year">Year</option>
+                        </select>
+                        <i class="fas fa-chevron-down sort-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- A-Z Filter Bar -->
+            <div class="az-filter-bar">
+                <a href="content_display.html?letter=all" class="az-btn active">ALL</a>
+                <div class="az-btn test">A</div>
+                <div class="az-btn test">B</div>
+                <div class="az-btn test">C</div>
+                <div class="az-btn test">D</div>
+                <div class="az-btn test">E</div>
+                <div class="az-btn test">F</div>
+                <div class="az-btn test">G</div>
+                <div class="az-btn test">H</div>
+                <div class="az-btn test">I</div>
+                <div class="az-btn test">J</div>
+                <div class="az-btn test">K</div>
+                <div class="az-btn test">L</div>
+                <div class="az-btn test">M</div>
+                <div class="az-btn test">N</div>
+                <div class="az-btn test">O</div>
+                <div class="az-btn test">P</div>
+                <div class="az-btn test">Q</div>
+                <div class="az-btn test">R</div>
+                <div class="az-btn test">S</div>
+                <div class="az-btn test">T</div>
+                <div class="az-btn test">U</div>
+                <div class="az-btn test">V</div>
+                <div class="az-btn test">W</div>
+                <div class="az-btn test">X</div>
+                <div class="az-btn test">Y</div>
+                <div class="az-btn test">Z</div>
+               
+            </div>
+
+            <!-- ======================== -->
+            <!-- DRAMA CARDS GRID — 30    -->
+            <!-- ======================== -->
+            <div class="content-drama-grid">
+
+                <!-- card template -->
+                <div class="drama-card">
+                    <div class="drama-card-image-wrapper">
+                        <img src="https://myasiantv.com.ua/wp-content/uploads/2026/02/When-the-Stars-Gossip-2025-200x300.jpg" alt="When the Stars Gossip" class="drama-card-image">
+                        <div class="drama-card-overlay">
+                            <a href="card.html" class="play-button"><i class="fas fa-play"></i></a>
+                        </div>
+                        <span class="drama-badge status-ongoing">Ongoing</span>
+                        <span class="drama-quality">HD</span>
+                    </div>
+                    <div class="drama-card-content">
+                        <h3 class="drama-card-title"><a href="card.html">When the Stars Gossip (2025)</a></h3>
+                        <p class="drama-card-meta">K-Drama • 2025</p>
+                        <div class="drama-card-rating"><i class="fas fa-star"></i> 8.5</div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- end content-drama-grid -->
+
+            <!-- ======================== -->
+            <!-- PAGINATION               -->
+            <!-- ======================== -->
+            <div class="pagination-wrapper">
+                <nav class="pagination-nav" aria-label="Page navigation">
+
+                    <!-- Prev -->
+                    <a href="#" class="page-btn page-prev disabled" aria-label="Previous page">
+                        <i class="fas fa-chevron-left"></i>
+                        <span>Prev</span>
+                    </a>
+
+                    <!-- Page numbers -->
+                    <div class="page-numbers">
+                        <a href="#" class="page-num active" aria-current="page">1</a>
+                        <a href="#" class="page-num">2</a>
+                        <a href="#" class="page-num">3</a>
+                        <a href="#" class="page-num">4</a>
+                        <a href="#" class="page-num">5</a>
+                        <span class="page-dots">...</span>
+                        <a href="#" class="page-num">42</a>
+                    </div>
+
+                    <!-- Next -->
+                    <a href="#" class="page-btn page-next" aria-label="Next page">
+                        <span>Next</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+
+                </nav>
+
+                <!-- Page info text -->
+                <p class="pagination-info">Page <strong>1</strong> of <strong>42</strong> — 1,240 total dramas</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ======================== -->
+    <!-- FOOTER (same as index)   -->
+    <!-- ======================== -->
+    <footer class="footer-container mt-10">
+        <div class="footer-az">
+            <a href="content_display.html?letter=a">A</a>
+            <a href="content_display.html?letter=b">B</a>
+            <a href="content_display.html?letter=c">C</a>
+            <a href="content_display.html?letter=d">D</a>
+            <a href="content_display.html?letter=e">E</a>
+            <a href="content_display.html?letter=f">F</a>
+            <a href="content_display.html?letter=g">G</a>
+            <a href="content_display.html?letter=h">H</a>
+            <a href="content_display.html?letter=i">I</a>
+            <a href="content_display.html?letter=j">J</a>
+            <a href="content_display.html?letter=k">K</a>
+            <a href="content_display.html?letter=l">L</a>
+            <a href="content_display.html?letter=m">M</a>
+            <a href="content_display.html?letter=n">N</a>
+            <a href="content_display.html?letter=o">O</a>
+            <a href="content_display.html?letter=p">P</a>
+            <a href="content_display.html?letter=q">Q</a>
+            <a href="content_display.html?letter=r">R</a>
+            <a href="content_display.html?letter=s">S</a>
+            <a href="content_display.html?letter=t">T</a>
+            <a href="content_display.html?letter=u">U</a>
+            <a href="content_display.html?letter=v">V</a>
+            <a href="content_display.html?letter=w">W</a>
+            <a href="content_display.html?letter=x">X</a>
+            <a href="content_display.html?letter=y">Y</a>
+            <a href="content_display.html?letter=z">Z</a>
+        </div>
+        <div class="footer-info">
+            <p>Disclaimer: This site does not store any files on its server. All contents are provided by non-affiliated third parties.</p>
+            <p class="mt-1">© 2025 MyAsianTv. All rights reserved.</p>
+        </div>
+    </footer>
+
+</div>
+
+<script type= "module"src="content_display.js"></script>
+
+
+</body>
+</html>

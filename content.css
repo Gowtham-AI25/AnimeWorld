@@ -1,0 +1,579 @@
+/* ===================================
+   CONTENT DISPLAY PAGE — content.css
+   Append to style.css when ready.
+   
+   Covers:
+   - Page header + sort bar
+   - A-Z filter bar
+   - Drama grid (30 cards)
+   - Status badges (Ongoing/Completed/Upcoming)
+   - Numbered pagination
+   =================================== */
+
+/* ===================================
+   CONTENT PAGE HEADER
+   =================================== */
+
+.content-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.dark .content-page-header {
+    border-bottom-color: var(--border-dark);
+}
+
+.content-page-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.content-page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    line-height: 1.2;
+}
+
+.dark .content-page-title {
+    color: var(--text-light);
+}
+
+.content-page-title i {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+}
+
+.content-result-count {
+    font-size: 0.8rem;
+    color: var(--text-gray);
+    margin-left: 0.25rem;
+}
+
+.content-result-count strong {
+    color: var(--primary-color);
+}
+
+/* Sort bar */
+.content-sort-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.sort-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-gray);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+}
+
+.sort-label i {
+    color: var(--primary-color);
+}
+
+.sort-select-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.sort-select {
+    padding: 0.5rem 2.2rem 0.5rem 0.85rem;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-size: 0.82rem;
+    font-family: inherit;
+    font-weight: 500;
+    color: var(--text-dark);
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.dark .sort-select {
+    background: var(--dark-bg-secondary);
+    border-color: var(--border-dark);
+    color: var(--text-light);
+}
+
+.sort-arrow {
+    position: absolute;
+    right: 0.65rem;
+    font-size: 0.6rem;
+    color: var(--text-gray);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.sort-select:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.15),
+                0 0 10px rgba(234, 179, 8, 0.1);
+}
+
+.sort-select-box:hover .sort-arrow {
+    color: var(--primary-color);
+    filter: drop-shadow(0 0 4px rgba(234, 179, 8, 0.7));
+}
+
+.sort-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.18);
+}
+
+@media (max-width: 640px) {
+    .content-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .content-page-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* ===================================
+   A-Z FILTER BAR
+   =================================== */
+
+.az-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1.75rem;
+    padding: 0.85rem 1rem;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 0.625rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.dark .az-filter-bar {
+    background: var(--dark-bg-secondary);
+    border-color: var(--border-dark);
+}
+
+.az-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 0.4rem;
+    background: var(--light-bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.dark .az-btn {
+    background: var(--dark-bg-tertiary);
+    border-color: var(--border-dark);
+    color: var(--text-light);
+}
+
+.az-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35),
+                0 0 0 1px rgba(253, 230, 138, 0.2);
+}
+
+.az-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-dark);
+    font-weight: 800;
+    box-shadow: 0 2px 10px rgba(234, 179, 8, 0.3);
+}
+
+@media (max-width: 480px) {
+    .az-filter-bar {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .az-btn {
+        min-width: 30px;
+        height: 30px;
+        font-size: 0.72rem;
+    }
+}
+
+/* ===================================
+   DRAMA GRID (CONTENT PAGE)
+   =================================== */
+
+.content-drama-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+@media (max-width: 1024px) {
+    .content-drama-grid {
+        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .content-drama-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-drama-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+}
+
+/* ===================================
+   STATUS BADGES (top-left of card)
+   =================================== */
+
+.content-drama-grid .drama-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.22rem 0.55rem;
+    border-radius: 0.25rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* Ongoing — gold */
+.drama-badge.status-ongoing {
+    background: var(--primary-color);
+    color: var(--text-dark);
+}
+
+/* Completed — green */
+.drama-badge.status-completed {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+/* Upcoming — indigo */
+.drama-badge.status-upcoming {
+    background: #6366f1;
+    color: #ffffff;
+}
+
+/* Pulsing dot on Ongoing */
+.drama-badge.status-ongoing::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--text-dark);
+    border-radius: 50%;
+    margin-right: 4px;
+    animation: badgePulse 1.6s ease-in-out infinite;
+    vertical-align: middle;
+    margin-top: -2px;
+}
+
+/* Pulsing dot on Upcoming */
+.drama-badge.status-upcoming::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 50%;
+    margin-right: 4px;
+    animation: badgePulse 2s ease-in-out infinite;
+    vertical-align: middle;
+    margin-top: -2px;
+}
+
+@keyframes badgePulse {
+    0%, 100% { opacity: 1;   transform: scale(1);   }
+    50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ===================================
+   PAGINATION
+   =================================== */
+
+.pagination-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.pagination-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Prev / Next */
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.1rem;
+    background: white;
+    border: 1.5px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dark .page-btn {
+    background: var(--dark-bg-secondary);
+    border-color: var(--border-dark);
+    color: var(--text-light);
+}
+
+.page-btn:not(.disabled):hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(234, 179, 8, 0.4),
+                0 0 0 1px rgba(253, 230, 138, 0.25);
+}
+
+/* Shine sweep on prev/next */
+.page-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+}
+
+.page-btn:not(.disabled):hover::after {
+    left: 140%;
+}
+
+.page-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Page number buttons */
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.page-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: white;
+    border: 1.5px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.dark .page-num {
+    background: var(--dark-bg-secondary);
+    border-color: var(--border-dark);
+    color: var(--text-light);
+}
+
+.page-num:hover {
+    background: rgba(234, 179, 8, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
+}
+
+/* Active page */
+.page-num.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-dark);
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(234, 179, 8, 0.45),
+                0 0 0 2px rgba(253, 230, 138, 0.2);
+    transform: translateY(-1px);
+    pointer-events: none;
+}
+
+/* Dots */
+.page-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-gray);
+    letter-spacing: 0.1em;
+    user-select: none;
+}
+
+.pagination-info {
+    font-size: 0.78rem;
+    color: var(--text-gray);
+    text-align: center;
+}
+
+.pagination-info strong {
+    color: var(--primary-color);
+}
+
+@media (max-width: 480px) {
+    .page-btn span {
+        display: none;
+    }
+
+    .page-btn {
+        padding: 0.55rem 0.75rem;
+    }
+
+    .page-num,
+    .page-dots {
+        width: 34px;
+        height: 34px;
+        font-size: 0.78rem;
+    }
+
+    .page-numbers .page-num:nth-child(n+4):nth-child(-n+5) {
+        display: none;
+    }
+}
+
+/* ===================================
+   HEADER LOGIN BUTTON
+   (included so page works standalone
+    before you merge CSS files)
+   =================================== */
+
+.header-login-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1.1rem;
+    background: transparent;
+    border: 1.5px solid rgba(234, 179, 8, 0.45);
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-gray);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+}
+
+.header-login-btn i {
+    font-size: 0.85rem;
+    transition: all 0.35s ease;
+}
+
+.header-login-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+}
+
+.header-login-btn:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: rgba(234, 179, 8, 0.08);
+    box-shadow: 0 0 18px rgba(234, 179, 8, 0.3),
+                inset 0 0 10px rgba(234, 179, 8, 0.05);
+    transform: translateY(-2px);
+}
+
+.header-login-btn:hover i {
+    color: var(--primary-color);
+    filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.8));
+    transform: scale(1.15);
+}
+
+.header-login-btn:hover::after {
+    left: 140%;
+}
+
+.header-login-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.2);
+}
+
+@media (max-width: 480px) {
+    .header-login-btn span {
+        display: none;
+    }
+
+    .header-login-btn {
+        padding: 0.5rem 0.7rem;
+    }
+}
+
+/* ===================================
+   END OF content.css
+   =================================== */
